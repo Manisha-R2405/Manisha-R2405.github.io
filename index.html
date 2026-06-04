@@ -1,0 +1,486 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Manisha R | CSE Student</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet"/>
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --bg: #0b0f1a;
+    --surface: #111827;
+    --card: #151d2e;
+    --accent: #6ee7c7;
+    --accent2: #a78bfa;
+    --text: #e8eaf0;
+    --muted: #8892a4;
+    --border: rgba(110,231,199,0.15);
+    --ff-head: 'Playfair Display', serif;
+    --ff-body: 'DM Sans', sans-serif;
+  }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: var(--ff-body);
+    font-size: 16px;
+    line-height: 1.7;
+  }
+
+  /* NAV */
+  nav {
+    position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+    display: flex; justify-content: space-between; align-items: center;
+    padding: 1.1rem 5%;
+    background: rgba(11,15,26,0.85);
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid var(--border);
+  }
+  .logo {
+    font-family: var(--ff-head);
+    font-size: 1.4rem;
+    color: var(--accent);
+    letter-spacing: 1px;
+  }
+  .nav-links { display: flex; gap: 2rem; list-style: none; }
+  .nav-links a {
+    color: var(--muted); text-decoration: none; font-size: 0.9rem;
+    letter-spacing: 0.5px; transition: color 0.2s;
+  }
+  .nav-links a:hover { color: var(--accent); }
+
+  /* HERO */
+  #hero {
+    min-height: 100vh;
+    display: flex; align-items: center;
+    padding: 8rem 5% 4rem;
+    position: relative; overflow: hidden;
+  }
+  .hero-bg {
+    position: absolute; inset: 0; z-index: 0;
+    background:
+      radial-gradient(ellipse 60% 50% at 80% 40%, rgba(110,231,199,0.07) 0%, transparent 70%),
+      radial-gradient(ellipse 40% 40% at 20% 70%, rgba(167,139,250,0.07) 0%, transparent 70%);
+  }
+  .hero-content { position: relative; z-index: 1; max-width: 680px; }
+  .hero-tag {
+    display: inline-block;
+    font-size: 0.78rem; letter-spacing: 2px; text-transform: uppercase;
+    color: var(--accent); border: 1px solid var(--border);
+    padding: 0.35rem 0.9rem; border-radius: 100px; margin-bottom: 1.5rem;
+  }
+  .hero-name {
+    font-family: var(--ff-head);
+    font-size: clamp(3rem, 8vw, 5.5rem);
+    line-height: 1.05; color: #fff; margin-bottom: 1rem;
+  }
+  .hero-name span { color: var(--accent); }
+  .hero-sub {
+    font-size: 1.1rem; color: var(--muted); max-width: 480px;
+    margin-bottom: 2.5rem;
+  }
+  .hero-btns { display: flex; gap: 1rem; flex-wrap: wrap; }
+  .btn {
+    padding: 0.75rem 1.8rem; border-radius: 8px;
+    font-family: var(--ff-body); font-size: 0.9rem; font-weight: 500;
+    cursor: pointer; text-decoration: none; transition: all 0.2s;
+    display: inline-block;
+  }
+  .btn-primary {
+    background: var(--accent); color: #0b0f1a;
+    border: none;
+  }
+  .btn-primary:hover { background: #4dd9b0; transform: translateY(-1px); }
+  .btn-outline {
+    background: transparent; color: var(--text);
+    border: 1px solid var(--border);
+  }
+  .btn-outline:hover { border-color: var(--accent); color: var(--accent); }
+
+  /* SECTIONS */
+  section { padding: 5rem 5%; }
+  .section-label {
+    font-size: 0.75rem; letter-spacing: 3px; text-transform: uppercase;
+    color: var(--accent); margin-bottom: 0.5rem;
+  }
+  .section-title {
+    font-family: var(--ff-head);
+    font-size: clamp(1.8rem, 4vw, 2.5rem);
+    color: #fff; margin-bottom: 3rem;
+  }
+
+  /* ABOUT */
+  #about { background: var(--surface); }
+  .about-grid {
+    display: grid; grid-template-columns: 1fr 1.6fr; gap: 4rem;
+    align-items: start;
+  }
+  .about-avatar {
+    width: 100%; aspect-ratio: 1;
+    max-width: 280px;
+    border-radius: 20px;
+    background: linear-gradient(135deg, var(--card) 0%, #1e2d40 100%);
+    border: 1px solid var(--border);
+    display: flex; align-items: center; justify-content: center;
+    font-family: var(--ff-head); font-size: 5rem; color: var(--accent);
+  }
+  .about-info h3 {
+    font-family: var(--ff-head); font-size: 1.5rem; color: #fff;
+    margin-bottom: 1rem;
+  }
+  .about-info p { color: var(--muted); margin-bottom: 1rem; }
+  .info-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 0.75rem; margin-top: 1.5rem; }
+  .info-item { display: flex; flex-direction: column; }
+  .info-label { font-size: 0.75rem; color: var(--accent); letter-spacing: 1px; text-transform: uppercase; }
+  .info-val { font-size: 0.9rem; color: var(--text); }
+
+  /* SKILLS */
+  #skills { }
+  .skills-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 1.5rem; }
+  .skill-card {
+    background: var(--card); border: 1px solid var(--border);
+    border-radius: 14px; padding: 1.4rem 1.6rem;
+    transition: border-color 0.2s, transform 0.2s;
+  }
+  .skill-card:hover { border-color: var(--accent); transform: translateY(-3px); }
+  .skill-cat { font-size: 0.72rem; letter-spacing: 2px; text-transform: uppercase; color: var(--accent2); margin-bottom: 0.75rem; }
+  .skill-list { list-style: none; }
+  .skill-list li {
+    font-size: 0.9rem; color: var(--muted); padding: 0.3rem 0;
+    border-bottom: 1px solid rgba(255,255,255,0.04);
+    display: flex; align-items: center; gap: 0.5rem;
+  }
+  .skill-list li::before { content: '›'; color: var(--accent); font-size: 1rem; }
+
+  /* PROJECTS */
+  #projects { background: var(--surface); }
+  .projects-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 1.5rem; }
+  .project-card {
+    background: var(--card); border: 1px solid var(--border);
+    border-radius: 16px; padding: 1.6rem;
+    transition: border-color 0.2s, transform 0.2s;
+    display: flex; flex-direction: column; gap: 0.75rem;
+  }
+  .project-card:hover { border-color: var(--accent); transform: translateY(-3px); }
+  .project-icon {
+    width: 44px; height: 44px; border-radius: 10px;
+    background: rgba(110,231,199,0.1); border: 1px solid var(--border);
+    display: flex; align-items: center; justify-content: center;
+    font-size: 1.3rem;
+  }
+  .project-title { font-size: 1.05rem; font-weight: 500; color: #fff; }
+  .project-date { font-size: 0.75rem; color: var(--accent); }
+  .project-desc { font-size: 0.88rem; color: var(--muted); }
+  .project-tags { display: flex; flex-wrap: wrap; gap: 0.4rem; margin-top: 0.25rem; }
+  .tag {
+    font-size: 0.72rem; padding: 0.2rem 0.65rem;
+    border-radius: 100px; border: 1px solid var(--border);
+    color: var(--muted); background: rgba(110,231,199,0.05);
+  }
+
+  /* CERTIFICATIONS */
+  #certifications { }
+  .cert-list { display: flex; flex-direction: column; gap: 1rem; }
+  .cert-item {
+    background: var(--card); border: 1px solid var(--border);
+    border-radius: 12px; padding: 1.2rem 1.5rem;
+    display: flex; align-items: center; gap: 1.2rem;
+    transition: border-color 0.2s;
+  }
+  .cert-item:hover { border-color: var(--accent2); }
+  .cert-dot {
+    width: 38px; height: 38px; border-radius: 50%; flex-shrink: 0;
+    background: rgba(167,139,250,0.12); border: 1px solid rgba(167,139,250,0.3);
+    display: flex; align-items: center; justify-content: center;
+    font-size: 1rem;
+  }
+  .cert-name { font-size: 0.92rem; font-weight: 500; color: var(--text); }
+  .cert-org { font-size: 0.78rem; color: var(--muted); }
+
+  /* EDUCATION */
+  #education { background: var(--surface); }
+  .edu-timeline { display: flex; flex-direction: column; gap: 1.5rem; }
+  .edu-item {
+    background: var(--card); border: 1px solid var(--border);
+    border-radius: 14px; padding: 1.5rem;
+    border-left: 3px solid var(--accent);
+  }
+  .edu-degree { font-size: 1rem; font-weight: 500; color: #fff; }
+  .edu-inst { font-size: 0.88rem; color: var(--accent); margin: 0.2rem 0; }
+  .edu-meta { font-size: 0.82rem; color: var(--muted); }
+
+  /* CONTACT */
+  #contact { text-align: center; }
+  .contact-inner { max-width: 560px; margin: 0 auto; }
+  .contact-inner p { color: var(--muted); margin-bottom: 2.5rem; }
+  .contact-links { display: flex; justify-content: center; flex-wrap: wrap; gap: 1rem; }
+  .contact-link {
+    display: flex; align-items: center; gap: 0.6rem;
+    background: var(--card); border: 1px solid var(--border);
+    border-radius: 10px; padding: 0.7rem 1.3rem;
+    color: var(--text); text-decoration: none; font-size: 0.88rem;
+    transition: border-color 0.2s, color 0.2s;
+  }
+  .contact-link:hover { border-color: var(--accent); color: var(--accent); }
+  .contact-link svg { width: 18px; height: 18px; }
+
+  /* FOOTER */
+  footer {
+    text-align: center; padding: 2rem 5%;
+    border-top: 1px solid var(--border);
+    font-size: 0.82rem; color: var(--muted);
+  }
+
+  /* RESPONSIVE */
+  @media (max-width: 700px) {
+    .about-grid { grid-template-columns: 1fr; }
+    .about-avatar { max-width: 160px; font-size: 3rem; }
+    .nav-links { gap: 1.2rem; }
+  }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <div class="logo">MR</div>
+  <ul class="nav-links">
+    <li><a href="#about">About</a></li>
+    <li><a href="#skills">Skills</a></li>
+    <li><a href="#projects">Projects</a></li>
+    <li><a href="#certifications">Certs</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<section id="hero">
+  <div class="hero-bg"></div>
+  <div class="hero-content">
+    <div class="hero-tag">2nd Year CSE · Karunya University · 2024–2028</div>
+    <h1 class="hero-name">Manisha <span>R.</span></h1>
+    <p class="hero-sub">2nd Year CSE student at Karunya University — building a stronger version of myself through code, curiosity, and perseverance. 🚀</p>
+    <div class="hero-btns">
+      <a href="#projects" class="btn btn-primary">View Projects</a>
+      <a href="#contact" class="btn btn-outline">Contact Me</a>
+    </div>
+  </div>
+</section>
+
+<!-- ABOUT -->
+<section id="about">
+  <p class="section-label">About Me</p>
+  <div class="about-grid">
+    <div class="about-avatar">M</div>
+    <div class="about-info">
+      <h3>Hi, I'm Manisha R!</h3>
+      <p>I'm a 2nd year B.Tech CSE student at Karunya University, Coimbatore. My second year wasn't just about passing exams — it was about building a stronger version of myself. ✨</p>
+      <p>This year introduced me to fascinating subjects like Operating Systems, DSA, Design & Analysis of Algorithms, Computer Networks, Software Engineering, AI, IoT, Embedded Systems, Java, Tableau, Excel, Probability & Statistics, and more. Each subject challenged me to think differently.</p>
+      <p>Beyond academics, I participated in placement training — strengthening my aptitude, technical knowledge, communication, and professional soft skills. I also developed a growing interest in data analysis and visualization through Excel and Tableau. Second year completed ✔️ Ready for the next chapter 🚀</p>
+      <div class="info-grid">
+        <div class="info-item">
+          <span class="info-label">Year</span>
+          <span class="info-val">2nd Year (2024–2028)</span>
+        </div>
+        <div class="info-item">
+          <span class="info-label">CGPA</span>
+          <span class="info-val">8.16</span>
+        </div>
+        <div class="info-item">
+          <span class="info-label">Location</span>
+          <span class="info-val">Madukkarai, Coimbatore</span>
+        </div>
+        <div class="info-item">
+          <span class="info-label">Languages</span>
+          <span class="info-val">Tamil, English</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SKILLS -->
+<section id="skills">
+  <p class="section-label">Skills</p>
+  <h2 class="section-title">What I Know</h2>
+  <div class="skills-grid">
+    <div class="skill-card">
+      <div class="skill-cat">Programming</div>
+      <ul class="skill-list">
+        <li>C Language</li>
+        <li>Python</li>
+        <li>Java (OOP)</li>
+        <li>Data Structures & Algorithms</li>
+        <li>Design & Analysis of Algorithms</li>
+      </ul>
+    </div>
+    <div class="skill-card">
+      <div class="skill-cat">Core CS Subjects</div>
+      <ul class="skill-list">
+        <li>Operating Systems</li>
+        <li>Computer Networks</li>
+        <li>Software Engineering</li>
+        <li>Artificial Intelligence</li>
+        <li>IoT & Embedded Systems</li>
+      </ul>
+    </div>
+    <div class="skill-card">
+      <div class="skill-cat">Data & Analytics</div>
+      <ul class="skill-list">
+        <li>Microsoft Excel</li>
+        <li>Tableau</li>
+        <li>Probability & Statistics</li>
+        <li>Database Management</li>
+      </ul>
+    </div>
+    <div class="skill-card">
+      <div class="skill-cat">Professional Skills</div>
+      <ul class="skill-list">
+        <li>Aptitude & Reasoning</li>
+        <li>Communication Skills</li>
+        <li>Team Work</li>
+        <li>Time Management</li>
+        <li>Presentation Skills</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- PROJECTS -->
+<section id="projects">
+  <p class="section-label">Projects</p>
+  <h2 class="section-title">Things I've Built</h2>
+  <div class="projects-grid">
+    <div class="project-card">
+      <div class="project-icon">🛒</div>
+      <div class="project-title">Grocery Store Management System</div>
+      <div class="project-date">April 2025</div>
+      <div class="project-desc">A Python-based grocery application with product management, billing, stock tracking, and customer records backed by database integration.</div>
+      <div class="project-tags">
+        <span class="tag">Python</span>
+        <span class="tag">DBMS</span>
+      </div>
+    </div>
+    <div class="project-card">
+      <div class="project-icon">🏨</div>
+      <div class="project-title">Hotel Booking System</div>
+      <div class="project-date">November 2025</div>
+      <div class="project-desc">A console-based Java application for hotel management — room booking, customer handling, and billing using core OOP principles like inheritance and encapsulation.</div>
+      <div class="project-tags">
+        <span class="tag">Java</span>
+        <span class="tag">OOP</span>
+      </div>
+    </div>
+    <div class="project-card">
+      <div class="project-icon">💧</div>
+      <div class="project-title">Smart Water Purifier Indicator</div>
+      <div class="project-date">April 2026</div>
+      <div class="project-desc">An embedded system that monitors and alerts on water purifier condition and maintenance needs using sensors, microcontrollers, and hardware interfacing.</div>
+      <div class="project-tags">
+        <span class="tag">Embedded Systems</span>
+        <span class="tag">Microcontroller</span>
+        <span class="tag">IoT</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CERTIFICATIONS -->
+<section id="certifications">
+  <p class="section-label">Certifications</p>
+  <h2 class="section-title">Courses & Achievements</h2>
+  <div class="cert-list">
+    <div class="cert-item">
+      <div class="cert-dot">🌐</div>
+      <div>
+        <div class="cert-name">CCNA — Introduction to Networks</div>
+        <div class="cert-org">Cisco</div>
+      </div>
+    </div>
+    <div class="cert-item">
+      <div class="cert-dot">☕</div>
+      <div>
+        <div class="cert-name">Java Programming Fundamentals</div>
+        <div class="cert-org">Infosys</div>
+      </div>
+    </div>
+    <div class="cert-item">
+      <div class="cert-dot">🐍</div>
+      <div>
+        <div class="cert-name">Python Essentials</div>
+        <div class="cert-org">Cisco</div>
+      </div>
+    </div>
+    <div class="cert-item">
+      <div class="cert-dot">🏭</div>
+      <div>
+        <div class="cert-name">Introduction to Industry 4.0 and Industrial Internet of Things</div>
+        <div class="cert-org">NPTEL</div>
+      </div>
+    </div>
+    <div class="cert-item">
+      <div class="cert-dot">📡</div>
+      <div>
+        <div class="cert-name">Social Networks</div>
+        <div class="cert-org">NPTEL</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- EDUCATION -->
+<section id="education">
+  <p class="section-label">Education</p>
+  <h2 class="section-title">Academic Background</h2>
+  <div class="edu-timeline">
+    <div class="edu-item">
+      <div class="edu-degree">B.Tech — Computer Science & Engineering</div>
+      <div class="edu-inst">Karunya University, Coimbatore</div>
+      <div class="edu-meta">2024 – 2028 &nbsp;·&nbsp; CGPA: 8.16</div>
+    </div>
+    <div class="edu-item">
+      <div class="edu-degree">Higher Secondary Education (12th)</div>
+      <div class="edu-inst">Amrita Vidyalayam Ettimadai, Coimbatore</div>
+      <div class="edu-meta">2023 – 2024 &nbsp;·&nbsp; 76.8%</div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact">
+  <p class="section-label">Contact</p>
+  <h2 class="section-title">Let's Connect</h2>
+  <div class="contact-inner">
+    <p>I'm open to internships, collaborations, and learning opportunities. Feel free to reach out!</p>
+    <div class="contact-links">
+      <a href="mailto:manisha240507@gmail.com" class="contact-link">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m2 7 10 7 10-7"/></svg>
+        manisha240507@gmail.com
+      </a>
+      <a href="tel:+916382239166" class="contact-link">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 16.92v3a2 2 0 01-2.18 2A19.79 19.79 0 013 4.18 2 2 0 015 2h3a2 2 0 012 1.72 12.84 12.84 0 00.7 2.81 2 2 0 01-.45 2.11L9.09 9.91a16 16 0 006 6l1.27-1.27a2 2 0 012.11-.45 12.84 12.84 0 002.81.7A2 2 0 0122 16.92z"/></svg>
+        +91 6382239166
+      </a>
+      <a href="https://www.linkedin.com/in/manisha-rajalingam-a7026933" target="_blank" class="contact-link">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M16 8a6 6 0 016 6v7h-4v-7a2 2 0 00-2-2 2 2 0 00-2 2v7h-4v-7a6 6 0 016-6z"/><rect x="2" y="9" width="4" height="12"/><circle cx="4" cy="4" r="2"/></svg>
+        LinkedIn
+      </a>
+      <a href="#" class="contact-link">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0118 0z"/><circle cx="12" cy="10" r="3"/></svg>
+        Madukkarai, Coimbatore
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <p>© 2026 Manisha R · Built with ❤️ · Hosted on GitHub Pages</p>
+</footer>
+
+</body>
+</html>
